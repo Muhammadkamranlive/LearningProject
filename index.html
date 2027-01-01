@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  AutoSoft Diagram Studio
+  Author: Muhammad Kamran
+  (c) 2027 Muhammad Kamran. All rights reserved.
+  Proprietary software. Use, copying, modification or sharing is not allowed without the written permission of the author.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Muhammad Kamran">
+    <meta name="copyright" content="(c) 2027 Muhammad Kamran. All rights reserved.">
+    <title>AutoSoft Diagram Studio</title>
+    <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<div id="app">
+
+    <header id="toolbar">
+        <div class="brand"><span class="logo"></span><span>Diagram Studio</span></div>
+
+        <div class="group" aria-label="File">
+            <select id="tpl" title="Start a new diagram from a starter page"></select>
+            <button id="btn-new" title="Create a new diagram from the chosen starter">New</button>
+            <button id="btn-open" title="Open a .json project or any SVG file (SVG files open piece by piece, fully editable)">Open / import</button>
+            <button id="btn-project" title="Save this diagram into one of your projects (Ctrl+S)">Save to project</button>
+            <button id="btn-save" title="Save the diagram as a .json file">Save file</button>
+            <button id="btn-svg" title="Export an SVG (opens as editable layers in Figma)">Export SVG</button>
+            <button id="btn-png" title="Export a PNG image">PNG</button>
+            <button id="btn-copy" title="Copy the SVG markup to the clipboard">Copy SVG</button>
+        </div>
+
+        <div class="group" aria-label="Edit">
+            <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
+            <button id="btn-dup" title="Duplicate (Ctrl+D)">Duplicate</button>
+            <button id="btn-del" title="Delete (Del)">Delete</button>
+        </div>
+
+        <div class="group" aria-label="Arrange">
+            <button id="btn-front" title="Bring to front">Front</button>
+            <button id="btn-back" title="Send to back">Back</button>
+            <button id="btn-group" title="Group the selected items (Ctrl+G)">Group</button>
+            <button id="btn-ungroup" title="Ungroup (Ctrl+Shift+G)">Ungroup</button>
+            <button data-align="left" title="Align left">L</button>
+            <button data-align="center" title="Align centres horizontally">C</button>
+            <button data-align="right" title="Align right">R</button>
+            <button data-align="top" title="Align top">T</button>
+            <button data-align="middle" title="Align centres vertically">M</button>
+            <button data-align="bottom" title="Align bottom">B</button>
+            <button data-align="dist-h" title="Distribute horizontally">H</button>
+            <button data-align="dist-v" title="Distribute vertically">V</button>
+            <button id="btn-connect" title="Connect the two selected shapes with an arrow">Connect</button>
+        </div>
+
+        <div class="group" aria-label="View">
+            <button id="btn-zout" title="Zoom out">-</button>
+            <span id="zoomlabel">100%</span>
+            <button id="btn-zin" title="Zoom in">+</button>
+            <button id="btn-fit" title="Fit the page in the window">Fit</button>
+            <button id="btn-100" title="Actual size">100%</button>
+            <label class="check"><input type="checkbox" id="chk-grid"> Grid</label>
+            <label class="check"><input type="checkbox" id="chk-snap"> Snap</label>
+            <button id="btn-help" title="Help, shortcuts and about">Help</button>
+        </div>
+        <div class="docname"><span id="doc-name"></span><span id="licensebar"></span></div>
+    </header>
+
+    <aside id="palette" aria-label="Shapes, templates and projects"></aside>
+
+    <main id="workspace">
+        <svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram canvas"></svg>
+        <div id="status"></div>
+    </main>
+
+    <aside id="sidebar">
+        <div class="tabs sidetabs">
+            <button data-tab="props" class="active">Properties</button>
+            <button data-tab="layers">Layers</button>
+        </div>
+        <div id="tab-props" class="tabbody"></div>
+        <div id="tab-layers" class="tabbody" hidden></div>
+    </aside>
+</div>
+
+<!-- Locked until a licence code issued by the author is entered -->
+<div id="gate" hidden>
+    <div class="gate-card">
+        <div class="logo big"></div>
+        <h1 id="gate-product"></h1>
+        <p id="gate-author" class="gate-author"></p>
+        <p id="gate-notice" class="muted"></p>
+        <label class="field">
+            <span class="field-label">Licence code (or choose the licence file)</span>
+            <textarea id="gate-code" rows="3" placeholder="ASDS1...."></textarea>
+        </label>
+        <div class="buttons">
+            <button id="gate-activate" class="primary">Unlock</button>
+            <label class="filebtn">Choose licence file<input type="file" id="gate-file" accept=".license,.txt" hidden></label>
+        </div>
+        <p id="gate-message" class="gate-message"></p>
+        <p id="gate-copyright" class="muted"></p>
+        <p class="muted">To get a licence, ask the author.</p>
+    </div>
+</div>
+
+<dialog id="save-dialog">
+    <h2>Save to project</h2>
+    <form method="dialog">
+        <label class="field"><span class="field-label">Project (pick one or type a new name)</span>
+            <input id="sd-project" type="text" list="sd-projects" autocomplete="off"><datalist id="sd-projects"></datalist></label>
+        <label class="field"><span class="field-label">Document name</span>
+            <input id="sd-title" type="text" autocomplete="off"></label>
+        <div class="buttons">
+            <button value="cancel">Cancel</button>
+            <button value="ok" class="primary">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="help">
+    <h2 id="about-product">AutoSoft Diagram Studio</h2>
+    <p><b id="about-author"></b><br><span id="about-copyright"></span><br><span id="about-notice"></span><br><span id="about-license"></span>
+        <button id="btn-license-clear" class="link">Remove licence from this browser</button></p>
+    <p>Everything runs in this browser tab. Nothing is uploaded and nothing is installed.</p>
+    <h3>Build a diagram</h3>
+    <ul>
+        <li><b>Shapes</b> (left): search, then click a shape or drag it onto the page. There are elements for architecture, flowcharts, data flow diagrams, sequence diagrams, UI wireframes and documentation pages.</li>
+        <li><b>Templates</b> (left): every project document (authentication, OWASP code flows, OWASP packages) plus starter pages. Each opens as a full editable copy.</li>
+        <li><b>Projects</b> (left): your own documents, grouped by project. Use Save to project (Ctrl+S). A whole project can be exported and imported as one file.</li>
+        <li>Select a shape to edit its text, colours and size on the right. Drag the square handles to resize.</li>
+        <li><b>Arrows:</b> drag an arrow end onto a shape to attach it (it then follows the shape). Drag the small dots in the middle to bend it.</li>
+        <li><b>Imported diagrams</b> are made of groups: click selects the group, double-click or Alt+click selects one piece, Ctrl+G groups, Ctrl+Shift+G ungroups.</li>
+    </ul>
+    <h3>Shortcuts</h3>
+    <ul>
+        <li>Mouse wheel: zoom. Space + drag (or middle mouse): pan. Drag on empty space: box select. Shift+click: add to selection.</li>
+        <li>Del: delete. Ctrl+Z / Ctrl+Y: undo / redo. Ctrl+C / V / D: copy, paste, duplicate. Ctrl+A: select all. Arrow keys: nudge.</li>
+    </ul>
+    <h3>Files</h3>
+    <ul>
+        <li><b>Export SVG</b> gives clean layers (named groups, real text). It opens as editable layers in Figma and keeps the editable data inside, so you can open it here again.</li>
+        <li><b>Open / import</b> also accepts any other SVG file.</li>
+    </ul>
+    <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<input type="file" id="fileopen" accept=".json,.svg" hidden>
+
+<script src="js/core/brand.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/svg.js"></script>
+<script src="js/core/license-key.js"></script>
+<script src="js/core/license.js"></script>
+<script src="js/core/shapes.js"></script>
+<script src="js/shapes/helpers.js"></script>
+<script src="js/shapes/glyphs.js"></script>
+<script src="js/shapes/text-items.js"></script>
+<script src="js/shapes/basic.js"></script>
+<script src="js/shapes/card.js"></script>
+<script src="js/shapes/dfd.js"></script>
+<script src="js/shapes/sequence.js"></script>
+<script src="js/shapes/flow.js"></script>
+<script src="js/shapes/flowchart.js"></script>
+<script src="js/shapes/architecture-icons.js"></script>
+<script src="js/shapes/ui-kit.js"></script>
+<script src="js/shapes/docs.js"></script>
+<script src="js/shapes/story.js"></script>
+<script src="js/shapes/imported.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/presets.js"></script>
+<script src="js/io/exporter.js"></script>
+<script src="js/io/svg-import.js"></script>
+<script src="js/io/importer.js"></script>
+<script src="js/io/templates.js"></script>
+<script src="js/library/library-data.js"></script>
+<script src="js/library/library.js"></script>
+<script src="js/ui/canvas.js"></script>
+<script src="js/ui/palette.js"></script>
+<script src="js/ui/inspector.js"></script>
+<script src="js/ui/layers.js"></script>
+<script src="js/ui/toolbar.js"></script>
+<script src="js/selftest.js"></script>
+<script src="js/uitest.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

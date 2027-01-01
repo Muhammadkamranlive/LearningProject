@@ -1,0 +1,22 @@
+AutoSoft Diagram Studio
+Author: Muhammad Kamran
+
+Copyright (c) 2027 Muhammad Kamran. All rights reserved.
+
+PROPRIETARY SOFTWARE - NOT OPEN SOURCE
+
+This software and every file in this folder (the source code, the templates, the generated library data, the scripts and the
+documentation) are the property of the author. No licence is granted by having a copy of these files.
+
+Without the prior WRITTEN permission of the author you may NOT:
+  - use the software, including only for evaluation;
+  - copy, share, publish or distribute the software or any part of it;
+  - modify it, remove or change the author, copyright or licence notices, or build other products from it;
+  - remove, bypass or disable the licence check, or make or share licence codes.
+
+Permission is given by the author issuing a licence code (a file signed by the author's private key). A licence is personal to the
+licensee named in it and may have an expiry date. The software checks the code before it opens.
+
+The software is provided "as is", without any warranty.
+
+To ask for permission or a licence, contact the author.
